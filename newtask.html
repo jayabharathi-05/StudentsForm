@@ -1,0 +1,123 @@
+<h1 style="text-align: center;">STUDENT FORM</h1>
+<style>
+    #table{
+        border-radius: 2px;
+        border-style: double;
+        border-width: 3px;
+        border-color: black;
+    }
+    
+    td{
+         border-radius: 1px;
+        border-style: double;
+        border-width: 1px;
+    }
+    #table2{
+         border-radius: 2px;
+        border-style: double;
+        border-width: 3px;
+        border-color: black;
+        margin-top: 10PX;
+    }
+    tr{
+        border-radius: 1px;
+        border-style: double;
+        border-width: 1px; 
+    }
+    th{
+       border-radius: 1px;
+        border-style: double;
+        border-width: 1px;   
+    }
+</style>
+<center>
+<table id="table">
+    <form>
+        <tr>
+            <th>Name</th>  <td ><input id="name" type="text" required></td>
+        </tr>
+        <tr>
+            <th>Age</th>  <td ><input id="age" type="number" required></td>
+        </tr>
+        <tr>
+            <th>Gender</th>  <td ><input id="gender" type="radio" name="gender" value="Male">Male</input> <input type="radio" name="gender" value="FeMale">FeMale</input></td>
+        </tr>
+        <tr>
+            <th>Course</th>  <td ><select id="course" style="width: 100%;"><option></option><option>HTML</option><option>CSS</option><option>JS</option></select></td>
+        </tr>
+        <tr>
+            <th>E-mail</th>  <td ><input id="email" type="email" required></td>
+        </tr>
+        <tr><td colspan="2" align="center"><input onclick="add()" style="width: 100%; background-color: lightgreen;" type="button" value="submit"></td></tr>
+    </form>
+</table>
+<table id="table2">
+    <tr>
+        <th>NAME</th>
+        <th>AGE</th>
+        <th>GENDER</th>
+        <th>COURSE</th>
+        <th>EMAIL</th>
+        <th>ACTION</th>
+        <tbody id="body"></tbody>
+    </tr>
+</table>
+</center>
+<script>
+    function add(){
+    var body=document.getElementById("body")    
+    var name=document.getElementById("name")
+    var age=document.getElementById("age")
+    var gender=document.querySelector('input[name="gender"]:checked')
+    var course=document.getElementById("course")
+    var email=document.getElementById("email")
+    var newrow=document.createElement("tr")
+   
+    if(name.value==""){
+        alert("enter the name");
+        return;
+    }
+    if(age.value==""){
+        alert("enter the age");
+       return;
+    }
+    if(email.value==""){
+        alert("enter the email");
+        return;
+    }
+    if(gender==null){
+        alert("please select gender");
+        return;
+    }  
+    if(age.value<=0 || age.value>=100){
+        alert("enter valid age");
+        return;
+    }
+    if(confirm("Are u want to save the details?")){
+     newrow.innerHTML="<td>"+name.value+"</td>" + "<td>"+age.value+"</td>" + "<td>"+gender.value+"</td>" + "<td>"+course.value+"</td>" + "<td>"+email.value+"</td>" + "<td><button onclick='deleteitem(event)' style='width:100%; background-color:red; color:white;'>delete</button></td>"
+    body.append(newrow) 
+    name.value="";age.value="";email.value="";course.selectedIndex=0;if(gender){gender.checked=false;}}
+
+    }
+    
+    
+    function deleteitem(event){
+        if(confirm("are you sure?")){
+        event.target.parentElement.parentElement.remove()
+        }
+    }
+    /* gender condition name and value use pannatha correcta select aagum and atha retrive pannanuna querySelector('input[name="gender"]:checked')
+    table la append pannanuna tbody la tha append pannanu
+    rendu column join panna colspan use pannanu 
+    null
+    undefined
+    query selector
+    :checked
+    .value
+    innerhtml
+    string concatenation
+    clear inputs
+    required
+    alert
+    confirm*/
+</script>
